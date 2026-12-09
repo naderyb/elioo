@@ -52,23 +52,23 @@ export default function ChooseSide() {
       {/* Community manager side */}
       <Link
         href="/community"
-        className="group relative flex min-h-[50vh] flex-1 items-end overflow-hidden bg-paper-deep px-6 pt-12 pb-12 text-forest transition-[flex-grow] duration-700 ease-out md:min-h-screen md:px-16 md:pt-24 md:pb-20 md:hover:flex-[1.35]"
+        className="group relative flex min-h-[50vh] flex-1 items-end overflow-hidden bg-paper-deep px-6 pt-24 pb-12 text-forest transition-[flex-grow] duration-700 ease-out md:min-h-screen md:px-16 md:pt-24 md:pb-20 md:hover:flex-[1.35]"
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute top-8 right-6 flex flex-col items-end gap-3 md:top-1/2 md:right-10 md:-translate-y-1/2"
+          className="pointer-events-none absolute top-4 right-4 flex flex-col items-end gap-2 md:gap-3 md:top-1/2 md:right-10 md:-translate-y-1/2"
         >
-          <span className="float-y rounded-full bg-gold px-5 py-3 text-sm text-ink">
+          <span className="float-y rounded-full bg-gold px-3 py-2 text-xs text-ink md:px-5 md:py-3 md:text-sm">
             Nouveau commentaire ♥
           </span>
           <span
-            className="float-y rounded-full bg-forest px-5 py-3 text-sm text-paper"
+            className="float-y rounded-full bg-forest px-3 py-2 text-xs text-paper md:px-5 md:py-3 md:text-sm"
             style={{ animationDelay: "-2s" }}
           >
             La communauté grandit
           </span>
           <span
-            className="float-y rounded-full bg-paper px-5 py-3 text-sm text-forest"
+            className="float-y hidden rounded-full bg-paper px-3 py-2 text-xs text-forest md:inline-block md:px-5 md:py-3 md:text-sm"
             style={{ animationDelay: "-4s" }}
           >
             Réponse en 5 min
@@ -79,7 +79,7 @@ export default function ChooseSide() {
           <p className="mb-4 text-xs tracking-[0.35em] text-leaf uppercase">
             02 · Côté pro
           </p>
-          <h2 className="font-display text-6xl leading-[0.9] italic md:text-7xl">
+          <h2 className="font-display text-5xl leading-[0.9] italic md:text-7xl">
             Community manager
           </h2>
           <p className="mt-5 text-ink/70">
