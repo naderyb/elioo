@@ -176,7 +176,7 @@ export default function Hero() {
           style={{ y: textY, opacity: textOpacity }}
         >
           <motion.p
-            className="mb-6 text-xs tracking-[0.35em] text-leaf uppercase"
+            className="mb-4 text-[10px] tracking-[0.25em] md:mb-6 md:text-xs md:tracking-[0.35em] text-leaf uppercase"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 1 }}

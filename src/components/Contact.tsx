@@ -8,9 +8,14 @@ import Reveal from "@/components/useful/Reveal";
 const INSTAGRAM = "https://instagram.com/";
 const EMAIL = "hello@elioo.com";
 
-const MARQUEE = "elioo ✦ chanter ✦ écrire ✦ filmer ✦ ";
+type Props = {
+  title: string;
+  text: string;
+  marquee: string;
+  subject: string;
+};
 
-export default function Contact() {
+export default function Contact({ title, text, marquee, subject }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -43,7 +48,7 @@ export default function Contact() {
           aria-hidden
         >
           {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i}>{MARQUEE}</span>
+            <span key={i}>{marquee}</span>
           ))}
         </motion.div>
       </div>
@@ -65,14 +70,13 @@ export default function Contact() {
 
           <Reveal delay={0.1}>
             <h2 className="mx-auto max-w-4xl font-display text-6xl leading-[0.95] text-forest italic md:text-8xl">
-              Créons quelque chose de magnifique.
+              {title}
             </h2>
           </Reveal>
 
           <Reveal delay={0.2}>
             <p className="mx-auto mt-8 max-w-md text-lg text-ink/70">
-              Collaborations, concerts, projets de films, ou simplement un mot
-              gentil.
+              {text}
             </p>
           </Reveal>
 
@@ -87,7 +91,7 @@ export default function Contact() {
                 Instagram
               </a>
               <a
-                href={`mailto:${EMAIL}`}
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`}
                 className="rounded-full border border-forest/40 px-8 py-4 text-xs tracking-[0.25em] text-forest uppercase transition-all duration-500 hover:-translate-y-1 hover:bg-forest hover:text-paper"
               >
                 {EMAIL}
