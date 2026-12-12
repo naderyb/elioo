@@ -145,7 +145,7 @@ export default function CommunityHero() {
 
         {/* text */}
         <motion.div
-          className="relative z-10 max-w-3xl md:pt-6"
+          className="relative z-10 w-full min-w-0 max-w-3xl md:w-auto md:pt-6"
           style={{ y: textY, opacity: textOpacity }}
         >
           <motion.p
@@ -158,7 +158,7 @@ export default function CommunityHero() {
           </motion.p>
 
           <h1
-            className="font-display text-[12vw] leading-[0.92] text-forest italic md:text-[5.6rem]"
+            className="font-display text-[10vw] leading-[0.92] text-forest italic md:text-[5.6rem]"
             aria-label={TITLE.join(" ")}
           >
             {TITLE.map((w, i) => (
