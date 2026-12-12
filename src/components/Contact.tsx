@@ -5,8 +5,8 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import Reveal from "@/components/useful/Reveal";
 
 // Replace with his real links
-const INSTAGRAM = "https://instagram.com/";
-const EMAIL = "hello@Bilal Ait Sai.com";
+const INSTAGRAM = "https://instagram.com/foundelioo";
+const EMAIL = "bilalaitsai1710@gmail.com";
 
 type Props = {
   title: string;
