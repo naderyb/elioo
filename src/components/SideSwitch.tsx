@@ -85,18 +85,18 @@ export default function SideSwitch() {
   return (
     <nav
       aria-label="Choisir un côté"
-      className="fixed inset-x-0 top-0 z-40 flex items-start justify-between px-4 pt-4 md:px-8"
+      className="fixed inset-x-0 top-0 z-40 flex items-start justify-between gap-2 px-3 pt-3 md:px-8 md:pt-4"
     >
       <Link
         href="/"
-        className="rounded-full border border-forest/15 bg-paper/90 px-5 py-2 font-display text-xl text-forest italic shadow-sm"
+        className="whitespace-nowrap rounded-full border border-forest/15 bg-paper/90 px-3 py-1.5 font-display text-base text-forest italic shadow-sm md:px-5 md:py-2 md:text-xl"
       >
         Bilal Ait Sai
       </Link>
 
       <div
         ref={box}
-        className="relative flex rounded-full border border-forest/15 bg-paper/90 p-1 text-[10px] tracking-[0.2em] uppercase shadow-sm md:text-xs"
+        className="relative flex rounded-full border border-forest/15 bg-paper/90 p-1 text-[8px] tracking-[0.15em] uppercase shadow-sm md:text-xs md:tracking-[0.2em]"
       >
         {rects && (
           <motion.span
@@ -116,7 +116,7 @@ export default function SideSwitch() {
               }}
               href={s.href}
               aria-current={on ? "page" : undefined}
-              className={`relative z-10 rounded-full px-3 py-2 transition-colors delay-100 duration-200 md:px-5 ${
+              className={`relative z-10 rounded-full px-2 py-1.5 transition-colors delay-100 duration-200 md:px-5 md:py-2 ${
                 on ? "text-paper" : "text-forest/70 hover:text-forest"
               } ${on && !rects ? "bg-forest" : ""}`}
             >
