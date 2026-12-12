@@ -4,7 +4,7 @@ export default function ChooseSide() {
   return (
     <main className="relative flex min-h-screen flex-col md:flex-row">
       <p className="pointer-events-none absolute top-6 left-1/2 z-10 -translate-x-1/2 font-display text-3xl text-paper italic mix-blend-difference md:top-8">
-        elioo
+        Bilal Ait Sai
       </p>
 
       {/* Singer side */}
@@ -37,7 +37,7 @@ export default function ChooseSide() {
             01 · Côté artiste
           </p>
           <h2 className="font-display text-6xl leading-[0.9] italic md:text-7xl">
-            Le chanteur
+            L&apos;artiste
           </h2>
           <p className="mt-5 text-paper/75">
             Reprises, voix, courts-métrages. L’univers de Bilal, fait avec
@@ -80,7 +80,7 @@ export default function ChooseSide() {
             02 · Côté pro
           </p>
           <h2 className="font-display text-5xl leading-[0.9] italic md:text-7xl">
-            Community manager
+            Le Créatif
           </h2>
           <p className="mt-5 text-ink/70">
             Stratégie, contenu et animation de communauté pour les marques et

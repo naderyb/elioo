@@ -25,7 +25,7 @@ export default function SideSwitch() {
   const pathname = usePathname();
   const reduce = useReducedMotion();
 
-  const [active, setActive] = useState(() => indexOf(pathname));
+  const active = indexOf(pathname);
   const [rects, setRects] = useState<Rect[] | null>(null);
 
   const box = useRef<HTMLDivElement>(null);
@@ -39,14 +39,10 @@ export default function SideSwitch() {
   // squash a little only while the two edges move at different speeds (0 at rest)
   const vl = useVelocity(left);
   const vr = useVelocity(right);
-  const scaleY = useTransform([vl, vr], ([a, b]: number[]) =>
-    1 - Math.min(0.2, Math.abs(a - b) / 5000),
+  const scaleY = useTransform(
+    [vl, vr],
+    ([a, b]: number[]) => 1 - Math.min(0.2, Math.abs(a - b) / 5000),
   );
-
-  // follow the real route (back/forward buttons, logo, direct links)
-  useEffect(() => {
-    setActive(indexOf(pathname));
-  }, [pathname]);
 
   // measure the two labels (and re-measure on resize / font load)
   useEffect(() => {
@@ -95,7 +91,7 @@ export default function SideSwitch() {
         href="/"
         className="rounded-full border border-forest/15 bg-paper/90 px-5 py-2 font-display text-xl text-forest italic shadow-sm"
       >
-        elioo
+        Bilal Ait Sai
       </Link>
 
       <div
@@ -119,7 +115,6 @@ export default function SideSwitch() {
                 links.current[i] = el;
               }}
               href={s.href}
-              onClick={() => setActive(i)}
               aria-current={on ? "page" : undefined}
               className={`relative z-10 rounded-full px-3 py-2 transition-colors delay-100 duration-200 md:px-5 ${
                 on ? "text-paper" : "text-forest/70 hover:text-forest"

@@ -5,7 +5,7 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 
 export const metadata: Metadata = {
-  title: "elioo — Community manager",
+  title: "Bilal Ait Sai — Community manager",
   description:
     "Community manager : stratégie de contenu, animation de communauté et vidéo pour les marques et les artistes.",
 };
@@ -32,7 +32,7 @@ export default function CommunityPage() {
       <Contact
         title="Parlons de votre communauté."
         text="Gestion de comptes, stratégie de contenu, ou un premier échange pour voir si on s’entend."
-        marquee="elioo ✦ stratégie ✦ contenu ✦ communauté ✦ "
+        marquee="Bilal Ait Sai ✦ stratégie ✦ contenu ✦ communauté ✦ "
         subject="Community management"
       />
     </>

@@ -18,9 +18,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "elioo — Bilal Ait Sai",
+  title: "Bilal Ait Sai — Bilal Ait Sai",
   description:
-    "Chanteur et réalisateur. Musique et cinéma, créés avec lenteur.",
+    "Chanteur et réalisateur. Tout ce que je ne sais pas exprimer avec des mots finit généralement devant une caméra ou derrière un micro ^..^.",
 };
 
 export default function RootLayout({

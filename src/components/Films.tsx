@@ -21,39 +21,46 @@ type Film = {
   grad: string;
 };
 
-// Placeholders: swap in his real films
 const FILMS: Film[] = [
   {
-    title: "Avant le soleil",
-    year: "2024",
-    tag: "Court métrage",
-    thumb: null,
-    href: null,
+    title: "Dar El Mrah",
+    year: "2025",
+    tag: "Film",
+    thumb: "/films/dar-el-mrah.jpg",
+    href: "/films/dar-el-mrah.mp4",
     grad: "from-leaf to-forest",
   },
   {
-    title: "Bandes lentes",
+    title: "ExBelbutera, partie 1",
     year: "2025",
-    tag: "Clip musical",
-    thumb: null,
-    href: null,
-    grad: "from-sage to-leaf",
-  },
-  {
-    title: "Lettres",
-    year: "2025",
-    tag: "Court métrage",
-    thumb: null,
-    href: null,
+    tag: "Film",
+    thumb: "/films/exbelbutera-film-pt1.jpg",
+    href: "/films/exbelbutera-film-pt1.mp4",
     grad: "from-gold to-leaf",
   },
   {
-    title: "L’heure dorée",
-    year: "2026",
-    tag: "Visualiseur",
-    thumb: null,
-    href: null,
+    title: "Élioo, partie 2",
+    year: "2025",
+    tag: "Film",
+    thumb: "/films/elioo-film-pt2.jpg",
+    href: "/films/elioo-film-pt2.mp4",
+    grad: "from-sage to-leaf",
+  },
+  {
+    title: "Hôtel Dar Lala Fatma",
+    year: "2025",
+    tag: "Cinématique",
+    thumb: "/films/hotel-dar-lala-fatma.jpg",
+    href: "/films/hotel-dar-lala-fatma.mp4",
     grad: "from-forest to-ink",
+  },
+  {
+    title: "Makrout N Jida",
+    year: "2025",
+    tag: "Film",
+    thumb: "/films/makrout-n-jida.jpg",
+    href: "/films/makrout-n-jida.mp4",
+    grad: "from-leaf to-ink",
   },
 ];
 
@@ -66,6 +73,14 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ramp = (x: number, a: number, b: number, c: number, d: number) =>
   c + (d - c) * clamp((x - a) / (b - a));
 const pad = (n: number) => String(n).padStart(2, "0");
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+// each film stays perfectly sharp for HOLD of its scroll, then blurs out while the next comes in
+const HOLD = 0.3;
+const dwell = (u: number) => {
+  const i = Math.max(0, Math.min(N - 2, Math.floor(u)));
+  return i + smooth(clamp((u - i - HOLD) / (1 - 2 * HOLD)));
+};
 
 // 9-sided aperture hole (evenodd polygon): grows and twists like real iris blades
 const irisClip = (x: number) => {
@@ -110,7 +125,8 @@ function Lens({ p }: { p: MotionValue<number> }) {
             letterSpacing="1.2"
           >
             <textPath href="#lensTxt">
-              ELIOO ✦ OBJECTIF CINÉ 35mm ✦ T1.5 ✦ ELIOO ✦ OBJECTIF CINÉ 35mm ✦ T1.5 ✦
+              Bilal Ait Sai ✦ OBJECTIF CINÉ 35mm ✦ T1.5 ✦ Bilal Ait Sai ✦
+              OBJECTIF CINÉ 35mm ✦ T1.5 ✦
             </textPath>
           </text>
         </svg>
@@ -139,7 +155,7 @@ function Card({ f, i, v }: { f: Film; i: number; v: MotionValue<number> }) {
   const filter = useTransform(
     d,
     (t) =>
-      `blur(${(t >= 0 ? Math.min(t, 2) * 5 : clamp(-t / 0.45) * 16).toFixed(1)}px)`,
+      `blur(${(t >= 0 ? Math.min(t, 2) * 8 : clamp(-t / 0.45) * 18).toFixed(1)}px)`,
   );
 
   return (
@@ -189,9 +205,8 @@ export default function Films() {
   });
 
   // 0..N-1 across the tunnel part of the scroll
-  const v = useTransform(
-    p,
-    (x) => clamp((x - INTRO) / (1 - INTRO - 0.04)) * (N - 1),
+  const v = useTransform(p, (x) =>
+    dwell(clamp((x - INTRO) / (1 - INTRO - 0.04)) * (N - 1)),
   );
   useMotionValueEvent(v, "change", (t) => {
     const next = clamp(Math.round(t), 0, N - 1);
@@ -203,7 +218,7 @@ export default function Films() {
   const flareOpacity = useTransform(p, [0.12, 0.19, 0.28], [0, 0.9, 0]);
   const flareScale = useTransform(p, [0.12, 0.28], [0.2, 1.4]);
   const uiOpacity = useTransform(p, [0.22, 0.32], [0, 1]);
-//   const hintOpacity = useTransform(p, [0, 0.05], [1, 0]);
+  //   const hintOpacity = useTransform(p, [0, 0.05], [1, 0]);
   const bar = useTransform(v, (t) => t / (N - 1));
   const timecode = useTransform(p, (x) => {
     const t = clamp((x - INTRO) / (1 - INTRO));
@@ -291,7 +306,7 @@ export default function Films() {
           </div>
 
           <div className="absolute inset-x-[7vw] bottom-[9vh] flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between">
-            <div className="min-h-24 md:min-h-[8.125rem]">
+            <div className="min-h-24 md:min-h-32.5">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={film.title}

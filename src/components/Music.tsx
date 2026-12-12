@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -24,6 +24,7 @@ type Session = {
   year: string;
   thumb: string | null; // e.g. "/covers/one.jpg" (file in public/covers)
   href: string | null; // Instagram reel / YouTube / SoundCloud link
+  audio?: string | null; // mp3 or mp4 URL (e.g. Cloudinary): played by the built-in player
   label: string; // colour of the record label for this track
   grad: string; // placeholder sleeve gradient
 };
@@ -31,54 +32,48 @@ type Session = {
 // Placeholders: swap in his real covers (keep 3 to 6 for the best feel)
 const SESSIONS: Session[] = [
   {
-    title: "Titre de reprise un",
-    artist: "Artiste original",
+    title: "All I Want for Christmas",
+    artist: "Mariah Carey",
     kind: "video",
-    year: "2026",
-    thumb: null,
-    href: null,
+    year: "2025",
+    thumb: "/covers/all-i-want-for-christmas.jpg",
+    href: "/covers/all-i-want-for-christmas.mp4",
+    audio: "/covers/all-i-want-for-christmas.mp4",
     label: "#b5d17f",
     grad: "from-leaf to-forest",
   },
   {
-    title: "Titre de reprise deux",
-    artist: "Artiste original",
-    kind: "vocals",
-    year: "2026",
-    thumb: null,
-    href: null,
+    title: "Dancing Queen",
+    artist: "ABBA",
+    kind: "video",
+    year: "2025",
+    thumb: "/covers/dancing-queen.jpg",
+    href: "/covers/dancing-queen.mp4",
+    audio: "/covers/dancing-queen.mp4",
     label: "#9bb88a",
     grad: "from-sage to-leaf",
   },
   {
-    title: "Titre de reprise trois",
-    artist: "Artiste original",
+    title: "Petite prestation, marché d’hiver",
+    artist: "Live · Dar El Alia",
     kind: "video",
     year: "2025",
-    thumb: null,
-    href: null,
+    thumb: "/covers/marche-d-hiver-dar-el-alia.jpg",
+    href: "/covers/marche-d-hiver-dar-el-alia.mp4",
+    audio: "/covers/marche-d-hiver-dar-el-alia.mp4",
     label: "#c5dc9a",
     grad: "from-gold to-leaf",
   },
   {
-    title: "Titre de reprise quatre",
-    artist: "Artiste original",
-    kind: "vocals",
-    year: "2025",
-    thumb: null,
-    href: null,
-    label: "#a9c78e",
-    grad: "from-forest to-ink",
-  },
-  {
-    title: "Titre de reprise cinq",
-    artist: "Artiste original",
+    title: "Udmim a theslith",
+    artist: "Reprise kabyle",
     kind: "video",
     year: "2025",
-    thumb: null,
-    href: null,
-    label: "#cfe3b0",
-    grad: "from-leaf to-ink",
+    thumb: "/covers/udmim-a-theslith.jpg",
+    href: "/covers/udmim-a-theslith.mp4",
+    audio: "/covers/udmim-a-theslith.mp4",
+    label: "#a9c78e",
+    grad: "from-forest to-ink",
   },
 ];
 
@@ -163,15 +158,31 @@ const GAPS = RADII.slice(0, -1).map(
   (r, k) => ((r + RADII[k + 1]) / 2 / 35) * 50,
 );
 
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-current" aria-hidden>
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
+      <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+    </svg>
+  );
+}
+
 function Header() {
   return (
     <>
       <p className="mb-3 flex items-center mt-3 gap-4 text-xs tracking-[0.35em] text-leaf uppercase">
         <span className="h-px w-10 bg-leaf" />
-        Reprises &amp; sessions
+        Mes explorations vocales
       </p>
       <h2 className="font-display text-3xl leading-[1.05] text-forest italic md:text-5xl">
-        Les chansons des autres, chantées comme les miennes.
+        Avec ma voix, à ma façon, chantées comme les miennes.
       </h2>
     </>
   );
@@ -183,7 +194,7 @@ function Sleeve({ s }: { s: Session }) {
       {s.thumb ? (
         <Image
           src={s.thumb}
-          alt={`${s.title}, reprise par elioo`}
+          alt={`${s.title}, reprise par Bilal Ait Sai`}
           fill
           sizes="(min-width: 768px) 192px, 96px"
           className="object-cover contrast-105 saturate-[0.85]"
@@ -193,7 +204,7 @@ function Sleeve({ s }: { s: Session }) {
       )}
       <div className="pointer-events-none absolute inset-1.5 border border-paper/30" />
       <span className="absolute bottom-3 left-3 text-[9px] tracking-[0.3em] text-paper/80 uppercase">
-        elioo
+        Bilal Ait Sai
       </span>
     </div>
   );
@@ -250,14 +261,27 @@ export default function Music() {
   const hintOpacity = useTransform(p, [0, 0.08], [1, 0]);
   const s = SESSIONS[active];
 
-  const goTo = (i: number) => {
-    const el = ref.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const range = el.offsetHeight - window.innerHeight;
-    const x = INTRO + (i / (N - 1)) * (END - INTRO);
-    window.scrollTo({ top: top + x * range, behavior: "smooth" });
+  // ---- player: one <audio>, always tied to the track under the needle ----
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const [playingTitle, setPlayingTitle] = useState<string | null>(null);
+  const playing = playingTitle === s.title;
+
+  // changing track (scrolling) or leaving the section stops the sound
+  useEffect(() => {
+    audioRef.current?.pause();
+  }, [active]);
+  useEffect(() => {
+    if (!inView) audioRef.current?.pause();
+  }, [inView]);
+
+  const togglePlay = () => {
+    const a = audioRef.current;
+    if (!a || !s.audio) return;
+    if (a.paused) a.play().catch(() => setPlayingTitle(null));
+    else a.pause();
   };
+
 
   return (
     <section
@@ -351,7 +375,7 @@ export default function Music() {
                   letterSpacing=".5"
                 >
                   <textPath href="#ttLabelPath">
-                    ELIOO · COVERS &amp; SESSIONS ·{" "}
+                    Bilal Ait Sai · COVERS &amp; SESSIONS ·{" "}
                   </textPath>
                 </text>
                 <circle cx="50" cy="50" r="1.5" fill="#d8e4cb" />
@@ -387,7 +411,7 @@ export default function Music() {
                 letterSpacing=".8"
                 opacity=".7"
               >
-                ELIOO ✦ MODEL 33 ✦ HI-FI
+                Bilal Ait Sai ✦ MODEL 33 ✦ HI-FI
               </text>
 
               {/* start/stop knob + LED */}
@@ -505,6 +529,22 @@ export default function Music() {
           </motion.p>
         </div>
 
+        <audio
+          ref={audioRef}
+          src={s.audio ?? undefined}
+          preload="none"
+          onPlay={() => setPlayingTitle(s.title)}
+          onPause={() => setPlayingTitle(null)}
+          onEnded={() => {
+            if (barRef.current) barRef.current.style.transform = "scaleX(0)";
+          }}
+          onTimeUpdate={(e) => {
+            const a = e.currentTarget;
+            if (barRef.current && a.duration)
+              barRef.current.style.transform = `scaleX(${a.currentTime / a.duration})`;
+          }}
+        />
+
         {/* Now playing */}
         <div className="md:max-w-md">
           <div className="hidden md:block">
@@ -533,49 +573,32 @@ export default function Music() {
                   <p className="mt-2 text-[10px] tracking-[0.25em] text-ink/60 uppercase">
                     Reprise · à l’origine par {s.artist} · {s.year}
                   </p>
-                  {s.href ? (
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-block rounded-full bg-forest px-6 py-2 text-[10px] tracking-[0.25em] text-paper uppercase transition-colors duration-500 hover:bg-leaf"
-                    >
-                      Écouter
-                    </a>
-                  ) : (
-                    <span className="mt-4 inline-block rounded-full border border-forest/30 px-6 py-2 text-[10px] tracking-[0.25em] text-forest/60 uppercase">
-                      Bientôt
-                    </span>
-                  )}
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    {s.audio && (
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        aria-label={playing ? "Mettre en pause" : "Écouter"}
+                        aria-pressed={playing}
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-paper transition-colors duration-300 hover:bg-leaf"
+                      >
+                        {playing ? <PauseIcon /> : <PlayIcon />}
+                      </button>
+                    )}
+                    {s.audio && (
+                      <span className="block h-0.5 w-16 flex-1 overflow-hidden rounded-full bg-forest/15">
+                        <span
+                          ref={barRef}
+                          className="block h-full origin-left bg-leaf"
+                          style={{ transform: "scaleX(0)" }}
+                        />
+                      </span>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
-
-          {/* tracklist (desktop) */}
-          <ul className="mt-8 hidden border-t border-forest/15 md:block">
-            {SESSIONS.map((t, i) => (
-              <li key={t.title}>
-                <button
-                  type="button"
-                  onClick={() => goTo(i)}
-                  className={`flex w-full items-center gap-4 border-b border-forest/15 py-3 text-left transition-opacity duration-500 ${
-                    i === active ? "opacity-100" : "opacity-45 hover:opacity-80"
-                  }`}
-                >
-                  <span className="w-7 font-display text-lg text-leaf italic">
-                    {pad(i + 1)}
-                  </span>
-                  <span className="flex-1 font-display text-xl text-forest">
-                    {t.title}
-                  </span>
-                  <span className="text-[10px] tracking-[0.2em] text-ink/50 uppercase">
-                    {KIND_LABEL[t.kind]}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
 
           {/* progress dots (mobile) */}
           <div className="mt-5 flex gap-2 md:hidden" aria-hidden>

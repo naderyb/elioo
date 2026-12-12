@@ -29,7 +29,7 @@ const SPIRAL = (() => {
   return d;
 })();
 
-const NAME = "elioo".split("");
+const NAME = "Bilal Ait Sai".split("");
 
 function useIsMobile() {
   const [mobile, setMobile] = useState(false);
@@ -153,7 +153,7 @@ export default function Hero() {
                 lengthAdjust="spacing"
               >
                 <textPath href="#labelCircle">
-                  ELIOO · BILAL AIT SAI ·{" "}
+                  Bilal Ait Sai · BILAL AIT SAI ·{" "}
                 </textPath>
               </text>
               <circle cx="250" cy="250" r="7" className="fill-paper" />
@@ -181,12 +181,12 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 1 }}
           >
-            Chanteur · Auteur-compositeur · Réalisateur
+            VOIX · IMAGE · CRÉATION
           </motion.p>
 
           <h1
             className="font-display text-[22vw] leading-[0.85] text-forest italic md:text-[11rem]"
-            aria-label="elioo"
+            aria-label="Bilal Ait Sai"
           >
             {NAME.map((l, i) => (
               <motion.span
@@ -212,7 +212,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 1 }}
           >
-            Bilal Ait Sai. Musique et cinéma, créés avec lenteur.
+            Bilal Ait Sai. Tout ce que je ne sais pas exprimer avec des mots
+            finit généralement devant une caméra ou derrière un micro ^..^.
           </motion.p>
         </motion.div>
       </div>

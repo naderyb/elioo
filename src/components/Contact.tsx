@@ -6,7 +6,7 @@ import Reveal from "@/components/useful/Reveal";
 
 // Replace with his real links
 const INSTAGRAM = "https://instagram.com/";
-const EMAIL = "hello@elioo.com";
+const EMAIL = "hello@Bilal Ait Sai.com";
 
 type Props = {
   title: string;
@@ -75,9 +75,7 @@ export default function Contact({ title, text, marquee, subject }: Props) {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-8 max-w-md text-lg text-ink/70">
-              {text}
-            </p>
+            <p className="mx-auto mt-8 max-w-md text-lg text-ink/70">{text}</p>
           </Reveal>
 
           <Reveal delay={0.3}>

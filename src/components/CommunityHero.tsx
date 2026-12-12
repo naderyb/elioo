@@ -10,7 +10,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 
-const TITLE = ["Des", "communautés", "qui", "répondent."];
+const TITLE = ["Créatif", "multidisciplinaire"];
 
 /* ---------- floating notification bubbles around the phone ---------- */
 function Bubble({
@@ -154,7 +154,7 @@ export default function CommunityHero() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 1 }}
           >
-            Community manager · Stratégie · Contenu
+            BRANDING · CREATIVE STRATEGY · CONTENT PRODUCTION
           </motion.p>
 
           <h1
@@ -185,8 +185,12 @@ export default function CommunityHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 1 }}
           >
-            J’aide les marques et les artistes à publier régulièrement et à
-            animer une communauté qui reste.
+            Certaines marques savent exactement qui elles sont. D’autres ont
+            simplement besoin qu’on les aide à se retrouver. C’est là que j’aime
+            intervenir de la stratégie marketing à la direction artistique, en
+            passant par la création de contenu, l’organisation de shootings et
+            la production audiovisuelle, j’aime transformer les idées en quelque
+            chose de concret, de cohérent et de reconnaissable.
           </motion.p>
 
           <motion.div
@@ -220,7 +224,7 @@ export default function CommunityHero() {
             a={-0.08}
             y0={20}
             y1={-70}
-            className="-left-[24%] top-[4%] bg-gold text-ink md:-left-[85%]"
+            className="left-[-24%] top-[4%] bg-gold text-ink md:left-[-85%]"
           >
             Nouveau commentaire ♥
           </Bubble>
@@ -229,7 +233,7 @@ export default function CommunityHero() {
             a={0.12}
             y0={40}
             y1={-110}
-            className="-right-[20%] top-[34%] bg-forest text-paper md:-right-[26%]"
+            className="right-[-20%] top-[34%] bg-forest text-paper md:right-[-26%]"
           >
             +1 abonné
           </Bubble>
@@ -238,7 +242,7 @@ export default function CommunityHero() {
             a={0.3}
             y0={50}
             y1={-60}
-            className="-left-[16%] top-[58%] bg-paper text-forest md:-left-[75%]"
+            className="left-[-16%] top-[58%] bg-paper text-forest md:left-[-75%]"
           >
             Réponse envoyée ✓
           </Bubble>
@@ -247,7 +251,7 @@ export default function CommunityHero() {
             a={0.5}
             y0={60}
             y1={-90}
-            className="-right-[14%] top-[78%] bg-leaf text-paper md:-right-[18%]"
+            className="right-[-14%] top-[78%] bg-leaf text-paper md:right-[-18%]"
           >
             Message reçu
           </Bubble>
@@ -260,7 +264,7 @@ export default function CommunityHero() {
               willChange: "transform",
             }}
           >
-            <div className="aspect-[9/18.5] w-full rounded-[clamp(1.4rem,4.6vh,2.4rem)] border-[0.4rem] border-ink bg-paper shadow-[0_30px_60px_rgba(14,26,18,0.35)]">
+            <div className="aspect-9/18.5 w-full rounded-[clamp(1.4rem,4.6vh,2.4rem)] border-[0.4rem] border-ink bg-paper shadow-[0_30px_60px_rgba(14,26,18,0.35)]">
               <div className="@container h-full w-full overflow-hidden rounded-[inherit]">
                 <div className="flex h-full w-full flex-col gap-[3cqw] p-[4.5cqw]">
                   <span className="mx-auto h-[3.6cqw] w-[26cqw] rounded-full bg-ink" />
@@ -272,7 +276,7 @@ export default function CommunityHero() {
                     </span>
                     <div className="leading-tight">
                       <p className="text-[5.0cqw] font-medium text-forest">
-                        elioo
+                        Bilal Ait Sai
                       </p>
                       <p className="text-[3.8cqw] text-leaf">En direct</p>
                     </div>

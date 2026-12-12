@@ -3,20 +3,22 @@ import Reveal from "@/components/useful/Reveal";
 
 type Props = {
   eyebrow: string;
-  title: string;
-  quote: string;
+  /** old layout (small eyebrow + big title + short quote) */
+  title?: string;
+  quote?: string;
+  /** new layout: eyebrow becomes the big title, paragraphs go below in the body font */
+  paragraphs?: string[];
   credits: [string, string][];
   /** e.g. "/about/portrait.jpg" (file in public/about). null shows a placeholder. */
   photo: string | null;
   photoAlt: string;
 };
 
-// Lightweight replacement for the old 3D corridor:
-// static layout + one cheap fade-in per block, no scroll-linked animation.
 export default function About({
   eyebrow,
   title,
   quote,
+  paragraphs,
   credits,
   photo,
   photoAlt,
@@ -47,20 +49,40 @@ export default function About({
         </Reveal>
 
         <div>
-          <Reveal y={24}>
-            <p className="mb-5 text-xs tracking-[0.35em] text-leaf uppercase">
-              {eyebrow}
-            </p>
-            <h2 className="font-display text-5xl leading-[0.95] text-forest italic md:text-7xl">
-              {title}
-            </h2>
-          </Reveal>
+          {paragraphs ? (
+            <>
+              <Reveal y={24}>
+                <h2 className="font-display text-5xl leading-[0.95] text-forest italic md:text-7xl">
+                  {eyebrow}
+                </h2>
+              </Reveal>
 
-          <Reveal y={24} delay={0.1}>
-            <p className="mt-8 max-w-xl font-display text-xl leading-snug text-ink/85 md:text-2xl">
-              {quote}
-            </p>
-          </Reveal>
+              <Reveal y={24} delay={0.1}>
+                <div className="mt-8 max-w-xl space-y-5 font-sans text-base leading-relaxed text-ink/80 md:text-lg">
+                  {paragraphs.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
+              </Reveal>
+            </>
+          ) : (
+            <>
+              <Reveal y={24}>
+                <p className="mb-5 text-xs tracking-[0.35em] text-leaf uppercase">
+                  {eyebrow}
+                </p>
+                <h2 className="font-display text-5xl leading-[0.95] text-forest italic md:text-7xl">
+                  {title}
+                </h2>
+              </Reveal>
+
+              <Reveal y={24} delay={0.1}>
+                <p className="mt-8 max-w-xl font-display text-xl leading-snug text-ink/85 md:text-2xl">
+                  {quote}
+                </p>
+              </Reveal>
+            </>
+          )}
 
           <Reveal y={24} delay={0.2}>
             <ul className="mt-10 max-w-md">
