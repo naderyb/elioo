@@ -102,7 +102,6 @@ const RADII = Array.from(
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
-const pad = (n: number) => String(n).padStart(2, "0");
 
 // angle (deg) that puts the needle exactly r units from the record centre
 function armAngle(r: number) {
@@ -521,6 +520,23 @@ export default function Music() {
             </svg>
           </div>
 
+          {s.audio && (
+            <div className="mt-4 flex justify-center md:hidden">
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={playing ? "Mettre en pause" : `Écouter ${s.title}`}
+                aria-pressed={playing}
+                className="flex min-h-12 items-center gap-3 rounded-full bg-forest px-5 text-paper transition-colors duration-300 hover:bg-leaf"
+              >
+                {playing ? <PauseIcon /> : <PlayIcon />}
+                <span className="text-xs tracking-[0.2em] uppercase">
+                  {playing ? "Pause" : "Écouter"}
+                </span>
+              </button>
+            </div>
+          )}
+
           <motion.p
             className="mt-6 text-center text-xs tracking-[0.35em] text-ink/50 uppercase"
             style={{ opacity: hintOpacity }}
@@ -564,8 +580,7 @@ export default function Music() {
                 <Sleeve s={s} />
                 <div>
                   <p className="text-[10px] tracking-[0.3em] text-leaf uppercase">
-                    En lecture · {pad(active + 1)} / {pad(N)} ·{" "}
-                    {KIND_LABEL[s.kind]}
+                    En lecture · {KIND_LABEL[s.kind]}
                   </p>
                   <h3 className="mt-2 font-display text-3xl leading-none text-forest md:text-4xl">
                     {s.title}
@@ -573,7 +588,7 @@ export default function Music() {
                   <p className="mt-2 text-[10px] tracking-[0.25em] text-ink/60 uppercase">
                     Reprise · à l’origine par {s.artist} · {s.year}
                   </p>
-                  <div className="mt-1 flex flex-wrap items-center gap-3 md:mt-4">
+                  <div className="mt-1 hidden flex-wrap items-center gap-3 md:mt-4 md:flex">
                     {s.audio && (
                       <button
                         type="button"
