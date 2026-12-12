@@ -573,7 +573,7 @@ export default function Music() {
                   <p className="mt-2 text-[10px] tracking-[0.25em] text-ink/60 uppercase">
                     Reprise · à l’origine par {s.artist} · {s.year}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <div className="mt-1 flex flex-wrap items-center gap-3 md:mt-4">
                     {s.audio && (
                       <button
                         type="button"
