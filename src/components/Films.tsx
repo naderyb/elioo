@@ -182,9 +182,6 @@ function Card({ f, i, v }: { f: Film; i: number; v: MotionValue<number> }) {
         <div className={`h-full w-full bg-linear-to-br ${f.grad}`} />
       )}
       <div className="absolute inset-0 bg-linear-to-t from-ink/50 via-transparent to-ink/20" />
-      <span className="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-paper/70 uppercase">
-        Scène {pad(i + 1)}
-      </span>
     </motion.div>
   );
 }
@@ -315,9 +312,6 @@ export default function Films() {
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <p className="text-[10px] tracking-[0.3em] text-gold uppercase">
-                    Scène {pad(active + 1)} / {pad(N)}
-                  </p>
                   <p className="mt-2 font-display text-4xl leading-none text-paper italic md:text-6xl">
                     {film.title}
                   </p>
