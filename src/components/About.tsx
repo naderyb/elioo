@@ -8,10 +8,12 @@ type Props = {
   quote?: string;
   /** new layout: eyebrow becomes the big title, paragraphs go below in the body font */
   paragraphs?: string[];
+  paragraphsAsList?: boolean;
   credits: [string, string][];
   /** e.g. "/about/portrait.jpg" (file in public/about). null shows a placeholder. */
   photo: string | null;
   photoAlt: string;
+  scrollSnap?: boolean;
 };
 
 export default function About({
@@ -19,12 +21,19 @@ export default function About({
   title,
   quote,
   paragraphs,
+  paragraphsAsList = false,
   credits,
   photo,
   photoAlt,
+  scrollSnap = false,
 }: Props) {
   return (
-    <section className="bg-paper-deep px-6 py-24 md:px-16 md:py-36">
+    <section
+      className={`bg-paper-deep px-6 md:px-16 ${
+        paragraphsAsList ? "py-16 md:py-24" : "py-24 md:py-36"
+      }`}
+      data-scroll-snap={scrollSnap ? "about" : undefined}
+    >
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[0.8fr_1.2fr] md:gap-24">
         <Reveal y={24}>
           <div className="relative mx-auto aspect-4/5 w-full max-w-sm overflow-hidden rounded-t-full bg-linear-to-br from-leaf to-forest">
@@ -58,11 +67,32 @@ export default function About({
               </Reveal>
 
               <Reveal y={24} delay={0.1}>
-                <div className="mt-8 max-w-xl space-y-5 font-sans text-base leading-relaxed text-ink/80 md:text-lg">
-                  {paragraphs.map((t) => (
-                    <p key={t}>{t}</p>
-                  ))}
-                </div>
+                {paragraphsAsList ? (
+                  <ol className="mt-8 max-w-xl divide-y divide-forest/15 border-y border-forest/15">
+                    {paragraphs.map((t, i) => (
+                      <li
+                        key={t}
+                        className="grid grid-cols-[2.5rem_1fr] items-start gap-4 py-3"
+                      >
+                        <span
+                          aria-hidden
+                          className="pt-1 font-display text-sm text-leaf italic"
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <p className="font-sans text-base leading-relaxed text-ink/80 md:text-lg">
+                          {t}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <div className="mt-8 max-w-xl space-y-5 font-sans text-base leading-relaxed text-ink/80 md:text-lg">
+                    {paragraphs.map((t) => (
+                      <p key={t}>{t}</p>
+                    ))}
+                  </div>
+                )}
               </Reveal>
             </>
           ) : (
