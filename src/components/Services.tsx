@@ -13,7 +13,7 @@ import {
 const SERVICES = [
   {
     title: "Stratégie de contenu",
-    text: "Une ligne éditoriale claire et un calendrier de publication qu’on peut vraiment tenir.",
+    text: "Une ligne éditoriale claire et un calendrier de publication qu'on peut vraiment tenir.",
     tag: "Planifier",
     card: "bg-forest text-paper",
     tint: "text-gold",

@@ -6,7 +6,7 @@ import Realisations from "@/components/Realisations";
 import Contact from "@/components/Contact";
 
 export const metadata: Metadata = {
-  title: "Bilal Ait Sai — Community manager",
+  title: "Bilal Ait Sai | Community manager",
   description:
     "Community manager : stratégie de contenu, animation de communauté et vidéo pour les marques et les artistes.",
 };
@@ -36,7 +36,7 @@ export default function CommunityPage() {
       <Realisations />
       <Contact
         title="Parlons de votre communauté."
-        text="Gestion de comptes, stratégie de contenu, ou un premier échange pour voir si on s’entend."
+        text="Gestion de comptes, stratégie de contenu, ou un premier échange pour voir si on s'entend."
         marquee="Bilal Ait Sai ✦ stratégie ✦ contenu ✦ communauté ✦ "
         subject="Community management"
       />

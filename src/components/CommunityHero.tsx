@@ -185,11 +185,11 @@ export default function CommunityHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 1 }}
           >
-            Certaines marques savent exactement qui elles sont. D’autres ont
-            simplement besoin qu’on les aide à se retrouver. C’est là que j’aime
+            Certaines marques savent exactement qui elles sont. D'autres ont
+            simplement besoin qu'on les aide à se retrouver. C'est là que j'aime
             intervenir de la stratégie marketing à la direction artistique, en
-            passant par la création de contenu, l’organisation de shootings et
-            la production audiovisuelle, j’aime transformer les idées en quelque
+            passant par la création de contenu, l'organisation de shootings et
+            la production audiovisuelle, j'aime transformer les idées en quelque
             chose de concret, de cohérent et de reconnaissable.
           </motion.p>
 
@@ -313,7 +313,7 @@ export default function CommunityHero() {
                       {likesText}
                     </motion.span>
                     <span className="text-[4.5cqw] text-forest/60">
-                      mentions j’aime
+                      mentions j'aime
                     </span>
                   </div>
 
@@ -323,7 +323,7 @@ export default function CommunityHero() {
                       Trop beau, merci !
                     </Comment>
                     <Comment p={p} a={0.34} who="m">
-                      C’est pour quand la suite ?
+                      C'est pour quand la suite ?
                     </Comment>
                     <Comment p={p} a={0.48} who="e">
                       Bientôt, promis ♥

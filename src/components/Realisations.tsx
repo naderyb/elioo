@@ -7,8 +7,9 @@ const PROJECTS = [
     category: "Communication créative",
     name: "Cactuvia",
     logo: "/realisations/cactuvia-logo.png",
+    pdfUrl: null,
     paragraphs: [
-      "Une marque familiale de soins corporels naturels à base de gel de cactus, au sein de laquelle j’explore quotidiennement les différentes facettes de la communication créative.",
+      "Une marque familiale de soins corporels naturels à base de gel de cactus, au sein de laquelle j'explore quotidiennement les différentes facettes de la communication créative.",
       "Depuis son dernier rebranding, je participe activement à la construction de son univers, à travers la création de contenu, la direction artistique, les campagnes marketing, les shootings et la production audiovisuelle.",
     ],
   },
@@ -16,10 +17,12 @@ const PROJECTS = [
     number: "02",
     category: "Identité visuelle",
     name: "Asghar",
-    logo: null,
+    logo: "/realisations/asghar-logo.png",
+    pdfUrl:
+      "https://drive.google.com/file/d/1huCfZ7ThlcxtEF-5p7OvcGLCw86G4Ej9/view?usp=drivesdk",
     paragraphs: [
-      "Un savoir-faire artisanal qui avait besoin d’un univers visuel à son image.",
-      "L’objectif était de construire une identité cohérente, reconnaissable et fidèle à l’activité de l’artisan, à travers un logo, une carte de visite et différents supports de communication.",
+      "Un savoir-faire artisanal qui avait besoin d'un univers visuel à son image.",
+      "L'objectif était de construire une identité cohérente, reconnaissable et fidèle à l'activité de l'artisan, à travers un logo, une carte de visite et différents supports de communication.",
     ],
   },
 ];
@@ -78,6 +81,18 @@ export default function Realisations() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+
+                {project.pdfUrl && (
+                  <a
+                    href={project.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-leaf underline decoration-leaf/40 underline-offset-4 transition-colors hover:text-forest"
+                  >
+                    Voir le projet complet (PDF)
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </article>
             </Reveal>
           ))}

@@ -54,7 +54,7 @@ const SESSIONS: Session[] = [
     grad: "from-sage to-leaf",
   },
   {
-    title: "Petite prestation, marché d’hiver",
+    title: "Petite prestation, marché d'hiver",
     artist: "Live · Dar El Alia",
     kind: "video",
     year: "2025",
@@ -78,7 +78,7 @@ const SESSIONS: Session[] = [
 ];
 
 const KIND_LABEL: Record<Kind, string> = {
-  video: "À l’image",
+  video: "À l'image",
   vocals: "Voix uniquement",
 };
 
@@ -159,7 +159,11 @@ const GAPS = RADII.slice(0, -1).map(
 
 function PlayIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-current" aria-hidden>
+    <svg
+      viewBox="0 0 24 24"
+      className="ml-0.5 h-4 w-4 fill-current"
+      aria-hidden
+    >
       <path d="M8 5v14l11-7z" />
     </svg>
   );
@@ -280,7 +284,6 @@ export default function Music() {
     if (a.paused) a.play().catch(() => setPlayingTitle(null));
     else a.pause();
   };
-
 
   return (
     <section
@@ -543,7 +546,6 @@ export default function Music() {
               </button>
             </div>
           )}
-
         </div>
 
         <audio
@@ -587,7 +589,7 @@ export default function Music() {
                     {s.title}
                   </h3>
                   <p className="mt-2 text-[10px] tracking-[0.25em] text-ink/60 uppercase">
-                    Reprise · à l’origine par {s.artist} · {s.year}
+                    Reprise · à l'origine par {s.artist} · {s.year}
                   </p>
                   <div className="mt-1 hidden flex-wrap items-center gap-3 lg:mt-4 lg:flex">
                     {s.audio && (
