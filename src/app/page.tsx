@@ -34,7 +34,7 @@ export default function ChooseSide() {
 
         <div className="relative max-w-sm">
           <p className="mb-4 text-xs tracking-[0.35em] text-gold uppercase">
-            01 · Côté artiste
+            01 · Côté artistique
           </p>
           <h2 className="font-display text-6xl leading-[0.9] italic md:text-7xl">
             L&apos;artiste
