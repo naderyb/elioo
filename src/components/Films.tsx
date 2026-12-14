@@ -149,13 +149,10 @@ function Card({ f, i, v }: { f: Film; i: number; v: MotionValue<number> }) {
   const z = useTransform(v, (t) => (t - i) * GAP);
   const x = useTransform(d, (t) => `${side * Math.max(t, 0) * 14}vw`);
   const rotateY = useTransform(d, (t) => side * -Math.max(t, 0) * 9);
-  const opacity = useTransform(d, (t) =>
-    t >= 0 ? 1 - Math.min(t, 2.2) * 0.38 : 1 - clamp(-t / 0.45),
-  );
+  const opacity = useTransform(d, (t) => 1 - clamp(Math.abs(t)));
   const filter = useTransform(
     d,
-    (t) =>
-      `blur(${(t >= 0 ? Math.min(t, 2) * 8 : clamp(-t / 0.45) * 18).toFixed(1)}px)`,
+    (t) => `blur(${(Math.min(Math.abs(t), 2) * 8).toFixed(1)}px)`,
   );
 
   return (
