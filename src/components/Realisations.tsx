@@ -8,6 +8,9 @@ const PROJECTS = [
     name: "Cactuvia",
     logo: "/realisations/cactuvia-logo.png",
     pdfUrl: null,
+    socialLinks: [
+      { platform: "Instagram", href: "https://www.instagram.com/cactuvia" },
+    ],
     paragraphs: [
       "Une marque familiale de soins corporels naturels à base de gel de cactus, au sein de laquelle j'explore quotidiennement les différentes facettes de la communication créative.",
       "Depuis son dernier rebranding, je participe activement à la construction de son univers, à travers la création de contenu, la direction artistique, les campagnes marketing, les shootings et la production audiovisuelle.",
@@ -20,6 +23,7 @@ const PROJECTS = [
     logo: "/realisations/asghar-logo.png",
     pdfUrl:
       "https://drive.google.com/file/d/1huCfZ7ThlcxtEF-5p7OvcGLCw86G4Ej9/view?usp=drivesdk",
+    socialLinks: [],
     paragraphs: [
       "Un savoir-faire artisanal qui avait besoin d'un univers visuel à son image.",
       "L'objectif était de construire une identité cohérente, reconnaissable et fidèle à l'activité de l'artisan, à travers un logo, une carte de visite et différents supports de communication.",
@@ -81,6 +85,60 @@ export default function Realisations() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+
+                {project.socialLinks.length > 0 && (
+                  <div
+                    className="mt-8 flex items-center justify-center gap-4"
+                    aria-label={`${project.name} sur les réseaux sociaux`}
+                  >
+                    {project.socialLinks.map(({ platform, href }) => (
+                      <a
+                        key={platform}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Cactuvia sur ${platform}`}
+                        className="flex size-11 items-center justify-center rounded-full border border-forest/20 text-forest transition-colors hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                      >
+                        {platform === "Instagram" ? (
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            className="size-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                          >
+                            <rect
+                              x="3"
+                              y="3"
+                              width="18"
+                              height="18"
+                              rx="5"
+                            />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle
+                              cx="17.5"
+                              cy="6.5"
+                              r="1"
+                              fill="currentColor"
+                              stroke="none"
+                            />
+                          </svg>
+                        ) : (
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            className="size-5"
+                            fill="currentColor"
+                          >
+                            <path d="M19.6 8.2a7.1 7.1 0 0 1-4.2-1.4v7.4a6.2 6.2 0 1 1-5.3-6.1v3.4a2.8 2.8 0 1 0 1.9 2.7V2.5h3.4a4.8 4.8 0 0 0 4.2 4.4v1.3Z" />
+                          </svg>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                )}
 
                 {project.pdfUrl && (
                   <a
