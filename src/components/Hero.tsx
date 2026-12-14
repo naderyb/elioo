@@ -84,7 +84,7 @@ export default function Hero() {
     <section ref={ref} className="relative h-[240vh] md:h-[190vh]">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         {/* Vinyl */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[78vw] -translate-x-1/2 -translate-y-1/2 md:right-[6vw] md:left-auto md:w-[min(80vh,58vw)] md:translate-x-0">
+        <div className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[78vw] -translate-x-1/2 -translate-y-1/2 md:right-[4vw] md:left-auto md:w-[min(70vh,48vw)] md:translate-x-0">
           <motion.div
             className="relative h-full w-full"
             style={{
@@ -172,7 +172,7 @@ export default function Hero() {
 
         {/* Text */}
         <motion.div
-          className="relative z-10 px-6 md:px-16"
+          className="relative z-10 px-6 md:w-[52%] md:px-16"
           style={{ y: textY, opacity: textOpacity }}
         >
           <motion.p
@@ -185,7 +185,7 @@ export default function Hero() {
           </motion.p>
 
           <h1
-            className="font-display text-[22vw] leading-[0.85] text-forest italic md:text-[11rem]"
+            className="font-display text-[22vw] leading-[0.85] text-forest italic md:text-[clamp(3.5rem,8vw,7.5rem)]"
             aria-label="Bilal Ait Sai"
           >
             {NAME.map((l, i) => (
