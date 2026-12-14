@@ -9,7 +9,6 @@ import {
   type MotionValue,
 } from "framer-motion";
 
-// PLACEHOLDERS: replace with Bilal's real offer.
 const SERVICES = [
   {
     title: "Stratégie de contenu",

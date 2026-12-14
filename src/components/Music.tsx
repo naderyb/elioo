@@ -19,17 +19,16 @@ type Kind = "video" | "vocals";
 
 type Session = {
   title: string;
-  artist: string; // original artist
+  artist: string; 
   kind: Kind;
   year: string;
-  thumb: string | null; // e.g. "/covers/one.jpg" (file in public/covers)
-  href: string | null; // Instagram reel / YouTube / SoundCloud link
-  audio?: string | null; // mp3 or mp4 URL (e.g. Cloudinary): played by the built-in player
-  label: string; // colour of the record label for this track
-  grad: string; // placeholder sleeve gradient
+  thumb: string | null; 
+  href: string | null;
+  audio?: string | null; 
+  label: string; 
+  grad: string; 
 };
 
-// Placeholders: swap in his real covers (keep 3 to 6 for the best feel)
 const SESSIONS: Session[] = [
   {
     title: "All I Want for Christmas",
@@ -589,7 +588,7 @@ export default function Music() {
                     {s.title}
                   </h3>
                   <p className="mt-2 text-[10px] tracking-[0.25em] text-ink/60 uppercase">
-                    Reprise · à l'origine par {s.artist} · {s.year}
+                    Reprise · à l&apos;origine par {s.artist} · {s.year}
                   </p>
                   <div className="mt-1 hidden flex-wrap items-center gap-3 lg:mt-4 lg:flex">
                     {s.audio && (

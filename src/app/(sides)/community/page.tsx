@@ -11,7 +11,6 @@ export const metadata: Metadata = {
     "Community manager : stratégie de contenu, animation de communauté et vidéo pour les marques et les artistes.",
 };
 
-// PLACEHOLDER copy: replace with Bilal's real services and wording.
 export default function CommunityPage() {
   return (
     <>

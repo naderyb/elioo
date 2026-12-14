@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import Reveal from "@/components/useful/Reveal";
 
-// Replace with his real links
 const INSTAGRAM = "https://instagram.com/foundelioo";
 const EMAIL = "bilalaitsai1710@gmail.com";
 
