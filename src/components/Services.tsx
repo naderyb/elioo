@@ -8,7 +8,6 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import Reveal from "@/components/useful/Reveal";
 
 // PLACEHOLDERS: replace with Bilal's real offer.
 const SERVICES = [
@@ -43,7 +42,6 @@ const SERVICES = [
 ];
 
 const N = SERVICES.length;
-const STEPS = ["Écouter", "Planifier", "Publier & mesurer"];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -86,7 +84,7 @@ function Card({
 
   return (
     <motion.article
-      className={`absolute inset-0 flex flex-col justify-between rounded-[2rem] p-8 shadow-[0_30px_60px_rgba(14,26,18,0.25)] md:p-10 ${s.card}`}
+      className={`absolute inset-0 flex flex-col justify-between rounded-4xl p-8 shadow-[0_30px_60px_rgba(14,26,18,0.25)] md:p-10 ${s.card}`}
       style={{
         x,
         y,
@@ -141,7 +139,6 @@ export default function Services() {
     mass: 0.4,
   });
   const t = useTransform(p, toPosition);
-  const counter = useTransform(t, (v) => pad(Math.round(v) + 1));
 
   return (
     <>
@@ -160,10 +157,6 @@ export default function Services() {
               <h2 className="font-display text-5xl leading-[0.92] text-forest italic md:text-8xl">
                 Ce que je fais, simplement.
               </h2>
-              <p className="mt-6 hidden items-baseline gap-3 font-display text-2xl text-forest italic md:flex">
-                <motion.span className="tabular-nums">{counter}</motion.span>
-                <span className="text-forest/40">/ {pad(N)}</span>
-              </p>
             </div>
 
             <div className="mx-auto w-[min(84vw,440px)]">
@@ -180,24 +173,6 @@ export default function Services() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="bg-paper px-6 pb-24 md:px-16 md:pb-36">
-        <Reveal y={20}>
-          <ol className="mx-auto flex max-w-6xl flex-col gap-6 border-t border-forest/15 pt-12 md:flex-row md:items-center md:gap-10">
-            {STEPS.map((step, i) => (
-              <li
-                key={step}
-                className="flex items-center gap-4 font-display text-2xl text-forest italic"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-base text-ink not-italic">
-                  {i + 1}
-                </span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </Reveal>
       </section>
     </>
   );
