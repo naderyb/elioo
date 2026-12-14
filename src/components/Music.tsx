@@ -180,7 +180,7 @@ function Header() {
         <span className="h-px w-10 bg-leaf" />
         Mes explorations vocales
       </p>
-      <h2 className="font-display text-3xl leading-[1.05] text-forest italic md:text-5xl">
+      <h2 className="font-display text-3xl leading-[1.05] text-forest italic lg:text-[clamp(2rem,7vh,3.5rem)]">
         Avec ma voix, à ma façon, chantées comme les miennes.
       </h2>
     </>
@@ -189,7 +189,7 @@ function Header() {
 
 function Sleeve({ s }: { s: Session }) {
   return (
-    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-sm bg-forest shadow-[0_18px_40px_rgba(14,26,18,0.35)] md:w-48">
+    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-sm bg-forest shadow-[0_18px_40px_rgba(14,26,18,0.35)] lg:w-[clamp(6rem,18vh,12rem)]">
       {s.thumb ? (
         <Image
           src={s.thumb}
@@ -286,18 +286,25 @@ export default function Music() {
     <section
       ref={ref}
       className="relative bg-paper-deep"
-      style={{ height: `calc(100vh + ${DIST}vh)` }}
+      style={{ height: `calc(100svh + ${DIST}svh)` }}
     >
       <div
         ref={stageRef}
-        className="sticky top-0 flex h-screen flex-col justify-center gap-6 overflow-hidden px-5 md:grid md:grid-cols-[1.25fr_0.75fr] md:items-center md:gap-14 md:px-16"
+        className="sticky top-0 flex h-svh flex-col justify-center gap-[clamp(0.75rem,3vh,1.5rem)] overflow-hidden px-[clamp(1rem,5vw,3rem)] lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-[clamp(1.25rem,4vw,3.5rem)] lg:px-[clamp(2rem,5vw,4rem)]"
       >
-        <div className="md:hidden">
+        <motion.p
+          className="pointer-events-none absolute bottom-4 left-1/2 z-10 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 text-center text-[10px] tracking-[0.2em] text-ink/60 uppercase sm:text-xs"
+          style={{ opacity: hintOpacity }}
+        >
+          Continuez à défiler pour découvrir les reprises ↓
+        </motion.p>
+
+        <div className="lg:hidden">
           <Header />
         </div>
 
         {/* Turntable */}
-        <div className="relative mx-auto w-full max-w-[min(100%,calc((100vh-6rem)*1.2))]">
+        <div className="relative mx-auto w-full max-w-[min(100%,calc(120svh-26.4rem))] lg:max-w-[min(100%,78svh)]">
           <div className="tt">
             <div className="tt-platter">
               <motion.div className="tt-strobe" style={{ rotate: rot }} />
@@ -521,7 +528,7 @@ export default function Music() {
           </div>
 
           {s.audio && (
-            <div className="mt-4 flex justify-center md:hidden">
+            <div className="mt-4 flex justify-center lg:hidden">
               <button
                 type="button"
                 onClick={togglePlay}
@@ -537,12 +544,6 @@ export default function Music() {
             </div>
           )}
 
-          <motion.p
-            className="mt-6 text-center text-xs tracking-[0.35em] text-ink/50 uppercase"
-            style={{ opacity: hintOpacity }}
-          >
-            Faites défiler · posez l’aiguille
-          </motion.p>
         </div>
 
         <audio
@@ -562,16 +563,16 @@ export default function Music() {
         />
 
         {/* Now playing */}
-        <div className="md:max-w-md">
-          <div className="hidden md:block">
+        <div className="min-w-0 lg:max-w-md">
+          <div className="hidden lg:block">
             <Header />
           </div>
 
-          <div className="md:mt-10">
+          <div className="lg:mt-[clamp(1rem,4vh,2.5rem)]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={s.title}
-                className="flex items-center gap-4 md:flex-col md:items-start md:gap-6"
+                className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-6"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
@@ -582,13 +583,13 @@ export default function Music() {
                   <p className="text-[10px] tracking-[0.3em] text-leaf uppercase">
                     En lecture · {KIND_LABEL[s.kind]}
                   </p>
-                  <h3 className="mt-2 font-display text-3xl leading-none text-forest md:text-4xl">
+                  <h3 className="mt-2 font-display text-3xl leading-none text-forest lg:text-[clamp(1.5rem,5vh,2.25rem)]">
                     {s.title}
                   </h3>
                   <p className="mt-2 text-[10px] tracking-[0.25em] text-ink/60 uppercase">
                     Reprise · à l’origine par {s.artist} · {s.year}
                   </p>
-                  <div className="mt-1 hidden flex-wrap items-center gap-3 md:mt-4 md:flex">
+                  <div className="mt-1 hidden flex-wrap items-center gap-3 lg:mt-4 lg:flex">
                     {s.audio && (
                       <button
                         type="button"
@@ -616,7 +617,7 @@ export default function Music() {
           </div>
 
           {/* progress dots (mobile) */}
-          <div className="mt-5 flex gap-2 md:hidden" aria-hidden>
+          <div className="mt-5 flex gap-2 lg:hidden" aria-hidden>
             {SESSIONS.map((t, i) => (
               <span
                 key={t.title}
