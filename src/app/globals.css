@@ -58,6 +58,14 @@ html.lenis body {
     animation: none;
     transform: scaleY(0.5);
   }
+
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  [data-scroll-snap="about"] {
+    scroll-snap-align: start;
+  }
 }
 
 /* ---------- Camera lens ---------- */
