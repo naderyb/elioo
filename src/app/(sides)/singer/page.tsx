@@ -23,8 +23,9 @@ export default function SingerPage() {
           "Quant à mes courts-métrages, je filme des idées étranges, parfois absurdes, mais rarement dénuées de sens. J’adore les messages cachés. Pourquoi être évident quand on peut être intrigant\u00a0?",
         ]}
         credits={[]}
-        photo={null}
+        photo="/bilal1.jpeg"
         photoAlt="Bilal Ait Sai"
+        scrollSnap
       />
       <Music />
       <Films />
