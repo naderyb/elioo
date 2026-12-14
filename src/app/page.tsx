@@ -40,7 +40,7 @@ export default function ChooseSide() {
             L&apos;artiste
           </h2>
           <p className="mt-5 text-paper/75">
-            Reprises, voix, courts-métrages. L’univers de Bilal, fait avec
+            Reprises, voix, courts-métrages. L&apos;univers de Bilal, fait avec
             lenteur.
           </p>
           <span className="mt-8 inline-block rounded-full border border-paper/40 px-6 py-3 text-xs tracking-[0.25em] uppercase transition-colors duration-500 group-hover:bg-paper group-hover:text-forest">
