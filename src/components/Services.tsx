@@ -55,13 +55,7 @@ function toPosition(x: number) {
   return i + smooth(clamp((u - i - 0.25) / 0.5));
 }
 
-function Card({
-  i,
-  t,
-}: {
-  i: number;
-  t: MotionValue<number>;
-}) {
+function Card({ i, t }: { i: number; t: MotionValue<number> }) {
   const s = SERVICES[i];
   // d < 0: swiped away, d = 0: on top, d > 0: waiting underneath
   const x = useTransform(t, (v) => (i - v < 0 ? (i - v) * 150 : 0));
@@ -96,7 +90,9 @@ function Card({
       }}
     >
       <div className="flex items-start justify-between">
-        <span className={`font-display text-7xl leading-none italic md:text-8xl ${s.tint}`}>
+        <span
+          className={`font-display text-7xl leading-none italic md:text-8xl ${s.tint}`}
+        >
           {pad(i + 1)}
         </span>
         <span className="rounded-full border border-current/30 px-4 py-2 text-[10px] tracking-[0.3em] uppercase opacity-80">
