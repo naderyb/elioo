@@ -5,13 +5,12 @@ import Image from "next/image";
 import {
   AnimatePresence,
   motion,
+  animate,
   useAnimationFrame,
   useInView,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion";
 
@@ -19,14 +18,14 @@ type Kind = "video" | "vocals";
 
 type Session = {
   title: string;
-  artist: string; 
+  artist: string;
   kind: Kind;
   year: string;
-  thumb: string | null; 
+  thumb: string | null;
   href: string | null;
-  audio?: string | null; 
-  label: string; 
-  grad: string; 
+  audio?: string | null;
+  label: string;
+  grad: string;
 };
 
 const SESSIONS: Session[] = [
@@ -82,9 +81,6 @@ const KIND_LABEL: Record<Kind, string> = {
 };
 
 const N = SESSIONS.length;
-const INTRO = 0.16; // scroll share spent lowering the needle onto the first track
-const END = 0.92; // scroll share where the last track is reached
-const DIST = Math.round(((N - 1) * 80) / (END - INTRO)); // total scroll length in vh
 
 /* ---------- geometry (same units as the SVG viewBox 0 0 120 100) ---------- */
 const C = { x: 46, y: 50 }; // record centre
@@ -99,8 +95,6 @@ const RADII = Array.from(
 );
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const smooth = (t: number) => t * t * (3 - 2 * t);
 
 // angle (deg) that puts the needle exactly r units from the record centre
 function armAngle(r: number) {
@@ -117,23 +111,6 @@ function armAngle(r: number) {
   return (lower * 180) / Math.PI;
 }
 
-function needleState(x: number) {
-  if (x < INTRO) {
-    const e = smooth(clamp(x / INTRO));
-    return {
-      r: lerp(R_REST, RADII[0], e),
-      lift: 1 - smooth(clamp((x - 0.05) / (INTRO - 0.05))),
-    };
-  }
-  const t = clamp((x - INTRO) / (END - INTRO)) * (N - 1);
-  const i = Math.min(N - 2, Math.floor(t));
-  const e = smooth(clamp((t - i - 0.3) / 0.4)); // dwell on a track, then sweep to the next
-  return {
-    r: lerp(RADII[i], RADII[i + 1], e),
-    lift: 0.4 * Math.sin(Math.PI * e),
-  };
-}
-
 function armTransforms(r: number, lift: number) {
   const deg = armAngle(r);
   return {
@@ -142,9 +119,6 @@ function armTransforms(r: number, lift: number) {
     opacity: 0.32 - lift * 0.1,
   };
 }
-
-const activeIndex = (x: number) =>
-  x < INTRO ? 0 : Math.round(clamp((x - INTRO) / (END - INTRO)) * (N - 1));
 
 // where the tonearm cradle sits (under the arm when parked)
 const REST_RAD = (armAngle(R_REST) * Math.PI) / 180;
@@ -192,50 +166,40 @@ function Header() {
 
 function Sleeve({ s }: { s: Session }) {
   return (
-    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-sm bg-forest shadow-[0_18px_40px_rgba(14,26,18,0.35)] lg:w-[clamp(6rem,18vh,12rem)]">
+    <span className="relative block aspect-square w-12 shrink-0 overflow-hidden rounded-sm bg-forest shadow-[0_8px_18px_rgba(14,26,18,0.3)] lg:w-[clamp(3rem,7.5vh,4.5rem)]">
       {s.thumb ? (
         <Image
           src={s.thumb}
-          alt={`${s.title}, reprise par Bilal Ait Sai`}
+          alt=""
           fill
-          sizes="(min-width: 768px) 192px, 96px"
+          sizes="72px"
           className="object-cover contrast-105 saturate-[0.85]"
         />
       ) : (
-        <div className={`h-full w-full bg-linear-to-br ${s.grad}`} />
+        <span className={`block h-full w-full bg-linear-to-br ${s.grad}`} />
       )}
-      <div className="pointer-events-none absolute inset-1.5 border border-paper/30" />
-      <span className="absolute bottom-3 left-3 text-[9px] tracking-[0.3em] text-paper/80 uppercase">
-        Bilal Ait Sai
-      </span>
-    </div>
+    </span>
   );
 }
 
 export default function Music() {
   const ref = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const armRef = useRef<SVGGElement>(null);
   const shadowRef = useRef<SVGGElement>(null);
-  const [active, setActive] = useState(0);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
-  const inView = useInView(stageRef);
+  const inView = useInView(ref);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  const p = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 26,
-    mass: 0.4,
-  });
+  // the song the visitor picked (null = needle parked)
+  const [selected, setSelected] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const s = selected === null ? null : SESSIONS[selected];
 
-  // tonearm: written straight to the SVG (no React re-render on scroll)
-  const arm = useTransform(p, (x) => {
-    const s = needleState(x);
-    return armTransforms(s.r, s.lift);
-  });
+  // tonearm: written straight to the SVG (no React re-render per frame)
+  const radius = useMotionValue(R_REST);
+  const lift = useMotionValue(1);
+  const arm = useTransform(() => armTransforms(radius.get(), lift.get()));
   useMotionValueEvent(arm, "change", (a) => {
     armRef.current?.setAttribute("transform", a.arm);
     shadowRef.current?.setAttribute("transform", a.shadow);
@@ -243,70 +207,72 @@ export default function Music() {
   });
   const init = armTransforms(R_REST, 1);
 
-  // platter with inertia: spins up when the needle lands, slows down when it lifts
+  // lift the arm, swing to the picked groove, then drop the needle
+  useEffect(() => {
+    const r = selected === null ? R_REST : RADII[selected];
+    const down = selected === null ? 1 : playing ? 0 : 0.4;
+    let cancelled = false;
+    let current: ReturnType<typeof animate> | undefined;
+    const run = async () => {
+      const t = (duration: number) => ({ duration: reduce ? 0 : duration });
+      if (Math.abs(radius.get() - r) > 0.1) {
+        current = animate(lift, 1, t(0.25));
+        await current;
+        if (cancelled) return;
+        current = animate(radius, r, t(0.6));
+        await current;
+        if (cancelled) return;
+      }
+      current = animate(lift, down, t(0.35));
+    };
+    run();
+    return () => {
+      cancelled = true;
+      current?.stop();
+    };
+  }, [selected, playing, reduce, radius, lift]);
+
+  // platter with inertia: spins up on play, slows down on pause
   const rot = useMotionValue(0);
   const speed = useRef(0);
-  const target = useRef(0);
-  useMotionValueEvent(p, "change", (x) => {
-    target.current = x > 0.1 && x < 0.995 ? 1 : 0;
-    const i = activeIndex(x);
-    setActive((cur) => (cur === i ? cur : i));
-  });
   useAnimationFrame((_, delta) => {
     if (!inView || reduce) return;
     speed.current +=
-      (target.current - speed.current) * Math.min(1, delta / 900);
+      ((playing ? 1 : 0) - speed.current) * Math.min(1, delta / 900);
     if (speed.current > 0.001)
       rot.set((rot.get() + speed.current * delta * 0.2) % 360);
   });
 
-  const hintOpacity = useTransform(p, [0, 0.08], [1, 0]);
-  const s = SESSIONS[active];
-
-  // ---- player: one <audio>, always tied to the track under the needle ----
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
-  const [playingTitle, setPlayingTitle] = useState<string | null>(null);
-  const playing = playingTitle === s.title;
-
-  // changing track (scrolling) or leaving the section stops the sound
-  useEffect(() => {
-    audioRef.current?.pause();
-  }, [active]);
+  // leaving the section stops the sound
   useEffect(() => {
     if (!inView) audioRef.current?.pause();
   }, [inView]);
 
-  const togglePlay = () => {
+  // started straight from the click, so mobile browsers allow the sound
+  const toggle = (i: number) => {
     const a = audioRef.current;
-    if (!a || !s.audio) return;
-    if (a.paused) a.play().catch(() => setPlayingTitle(null));
-    else a.pause();
+    const src = SESSIONS[i].audio;
+    if (!a || !src) return;
+    if (i === selected && !a.paused) {
+      a.pause();
+      return;
+    }
+    if (i !== selected) {
+      a.src = src;
+      setSelected(i);
+    }
+    a.play().catch(() => setPlaying(false));
   };
 
   return (
-    <section
-      ref={ref}
-      className="relative bg-paper-deep"
-      style={{ height: `calc(100svh + ${DIST}svh)` }}
-    >
-      <div
-        ref={stageRef}
-        className="sticky top-0 flex h-svh flex-col justify-center gap-[clamp(0.75rem,3vh,1.5rem)] overflow-hidden px-[clamp(1rem,5vw,3rem)] lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-[clamp(1.25rem,4vw,3.5rem)] lg:px-[clamp(2rem,5vw,4rem)]"
-      >
-        <motion.p
-          className="pointer-events-none absolute bottom-4 left-1/2 z-10 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 text-center text-[10px] tracking-[0.2em] text-ink/60 uppercase sm:text-xs"
-          style={{ opacity: hintOpacity }}
-        >
-          Continuez à défiler pour découvrir les reprises ↓
-        </motion.p>
-
+    <section ref={ref} className="relative bg-paper-deep">
+      <div className="flex min-h-svh flex-col justify-center gap-8 px-[clamp(1rem,5vw,3rem)] py-16 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-[clamp(1.25rem,4vw,3.5rem)] lg:px-[clamp(2rem,5vw,4rem)]">
         <div className="lg:hidden">
           <Header />
         </div>
 
         {/* Turntable */}
-        <div className="relative mx-auto w-full max-w-[min(100%,calc(120svh-26.4rem))] lg:max-w-[min(100%,78svh)]">
+        <div className="relative mx-auto w-full max-w-md lg:max-w-[min(100%,78svh)]">
           <div className="tt">
             <div className="tt-platter">
               <motion.div className="tt-strobe" style={{ rotate: rot }} />
@@ -364,7 +330,7 @@ export default function Music() {
                   cy="50"
                   r="15.7"
                   initial={false}
-                  animate={{ fill: s.label }}
+                  animate={{ fill: s?.label ?? "#b5d17f" }}
                   transition={{ duration: 0.6 }}
                 />
                 <circle
@@ -528,33 +494,16 @@ export default function Music() {
               </g>
             </svg>
           </div>
-
-          {s.audio && (
-            <div className="mt-4 flex justify-center lg:hidden">
-              <button
-                type="button"
-                onClick={togglePlay}
-                aria-label={playing ? "Mettre en pause" : `Écouter ${s.title}`}
-                aria-pressed={playing}
-                className="flex min-h-12 items-center gap-3 rounded-full bg-forest px-5 text-paper transition-colors duration-300 hover:bg-leaf"
-              >
-                {playing ? <PauseIcon /> : <PlayIcon />}
-                <span className="text-xs tracking-[0.2em] uppercase">
-                  {playing ? "Pause" : "Écouter"}
-                </span>
-              </button>
-            </div>
-          )}
         </div>
 
         <audio
           ref={audioRef}
-          src={s.audio ?? undefined}
           preload="none"
-          onPlay={() => setPlayingTitle(s.title)}
-          onPause={() => setPlayingTitle(null)}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
           onEnded={() => {
-            if (barRef.current) barRef.current.style.transform = "scaleX(0)";
+            setPlaying(false);
+            setSelected(null);
           }}
           onTimeUpdate={(e) => {
             const a = e.currentTarget;
@@ -563,47 +512,51 @@ export default function Music() {
           }}
         />
 
-        {/* Now playing */}
+        {/* Tracklist */}
         <div className="min-w-0 lg:max-w-md">
           <div className="hidden lg:block">
             <Header />
           </div>
 
-          <div className="lg:mt-[clamp(1rem,4vh,2.5rem)]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={s.title}
-                className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-6"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Sleeve s={s} />
-                <div>
-                  <p className="text-[10px] tracking-[0.3em] text-leaf uppercase">
-                    En lecture · {KIND_LABEL[s.kind]}
-                  </p>
-                  <h3 className="mt-2 font-display text-3xl leading-none text-forest lg:text-[clamp(1.5rem,5vh,2.25rem)]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-[10px] tracking-[0.25em] text-ink/60 uppercase">
-                    Reprise · à l&apos;origine par {s.artist} · {s.year}
-                  </p>
-                  <div className="mt-1 hidden flex-wrap items-center gap-3 lg:mt-4 lg:flex">
-                    {s.audio && (
-                      <button
-                        type="button"
-                        onClick={togglePlay}
-                        aria-label={playing ? "Mettre en pause" : "Écouter"}
-                        aria-pressed={playing}
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-paper transition-colors duration-300 hover:bg-leaf"
-                      >
-                        {playing ? <PauseIcon /> : <PlayIcon />}
-                      </button>
-                    )}
-                    {s.audio && (
-                      <span className="block h-0.5 w-16 flex-1 overflow-hidden rounded-full bg-forest/15">
+          <p className="text-[10px] tracking-[0.25em] text-ink/60 uppercase lg:mt-[clamp(1rem,3vh,2rem)]">
+            Choisissez une reprise · {N} titres
+          </p>
+
+          <ol className="mt-3 divide-y divide-forest/15 border-y border-forest/15">
+            {SESSIONS.map((t, i) => {
+              const current = i === selected;
+              const on = current && playing;
+              return (
+                <li key={t.title}>
+                  <button
+                    type="button"
+                    onClick={() => toggle(i)}
+                    aria-label={`${on ? "Mettre en pause" : "Écouter"} ${t.title}`}
+                    aria-pressed={on}
+                    className={`group relative flex w-full items-center gap-4 px-2 py-[clamp(0.6rem,1.4vh,0.9rem)] text-left transition-colors duration-300 ${
+                      current ? "bg-paper" : "hover:bg-paper/60"
+                    }`}
+                  >
+                    <Sleeve s={t} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-xl leading-tight text-forest">
+                        {t.title}
+                      </span>
+                      <span className="mt-1 block text-[10px] tracking-[0.2em] text-ink/60 uppercase">
+                        {t.artist} · {t.year} · {KIND_LABEL[t.kind]}
+                      </span>
+                    </span>
+                    <span
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
+                        current
+                          ? "bg-forest text-paper"
+                          : "border border-forest/30 text-forest group-hover:bg-forest group-hover:text-paper"
+                      }`}
+                    >
+                      {on ? <PauseIcon /> : <PlayIcon />}
+                    </span>
+                    {current && (
+                      <span className="absolute inset-x-0 bottom-0 h-0.5 bg-forest/15">
                         <span
                           ref={barRef}
                           className="block h-full origin-left bg-leaf"
@@ -611,23 +564,11 @@ export default function Music() {
                         />
                       </span>
                     )}
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* progress dots (mobile) */}
-          <div className="mt-5 flex gap-2 lg:hidden" aria-hidden>
-            {SESSIONS.map((t, i) => (
-              <span
-                key={t.title}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  i === active ? "w-8 bg-forest" : "w-1.5 bg-forest/30"
-                }`}
-              />
-            ))}
-          </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>
